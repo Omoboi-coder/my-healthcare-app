@@ -1,6 +1,8 @@
 'use client'
 import React, {useState} from 'react'
 import DashboardLayout from '../Components/DashboardLayout'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const BookingForm = () => {
   const [formData, setFormData] = useState({
@@ -28,15 +30,95 @@ const BookingForm = () => {
     });
   };
 
+  const validateForm = () => {
+    // Check if required fields are filled
+    if (!formData.fullName.trim()) {
+      toast.error('Please enter your full name');
+      return false;
+    }
+
+    if (!formData.email.trim()) {
+      toast.error('Please enter your email address');
+      return false;
+    }
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error('Please enter a valid email address');
+      return false;
+    }
+
+    if (!formData.phone.trim()) {
+      toast.error('Please enter your phone number');
+      return false;
+    }
+
+    if (!formData.age) {
+      toast.error('Please enter your age');
+      return false;
+    }
+
+    if (formData.age < 1 || formData.age > 120) {
+      toast.error('Please enter a valid age (1-120)');
+      return false;
+    }
+
+    if (!formData.gender) {
+      toast.error('Please select your gender');
+      return false;
+    }
+
+    if (!formData.testPackage) {
+      toast.error('Please select a test package');
+      return false;
+    }
+
+    if (!formData.preferredDate.trim()) {
+      toast.error('Please enter your preferred date');
+      return false;
+    }
+
+    if (!formData.preferredTime) {
+      toast.error('Please select your preferred time');
+      return false;
+    }
+
+    return true;
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+    
+    // Validate form before submission
+    if (!validateForm()) {
+      return;
+    }
+
     console.log('Booking submitted:', formData);
-    alert('Appointment booked successfully! We will contact you shortly.');
+    toast.success('Appointment booked successfully! We will contact you shortly.', {
+      position: "top-right",
+      autoClose: 2000,
+    });
+
+    // Optional: Reset form after successful submission
+    // setFormData({
+    //   fullName: '',
+    //   email: '',
+    //   phone: '',
+    //   age: '',
+    //   gender: '',
+    //   testPackage: '',
+    //   concerns: '',
+    //   preferredDate: '',
+    //   preferredTime: '',
+    // });
   };
 
   return (
     <DashboardLayout>
     <div className="w-full min-h-screen bg-gradient-to-br from-[#F5F8FF] to-white p-4 md:p-8">
+      <ToastContainer />
       <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-6 md:p-10">
         
         {/* Header */}
@@ -52,7 +134,7 @@ const BookingForm = () => {
           <p className="text-gray-600 text-lg">Fill in your details and select your preferred test package</p>
         </div>
 
-        <div className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           
           {/* Personal Information Section */}
           <div className="border-b border-gray-200 pb-6">
@@ -233,7 +315,7 @@ const BookingForm = () => {
                   name="preferredTime"
                   value={formData.preferredTime}
                   onChange={handleChange}
-                  className="w-full min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#407BFF] focus:border-transparent outline-none transition text-[#666363] placeholder:text-[#666363] box-border appearance-none"
+                  className="w-full min-w-0 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#407BFF] focus:border-transparent outline-none transition text-[#666363] box-border appearance-none"
                   style={{ backgroundImage: "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e\")", backgroundPosition: "right 0.5rem center", backgroundRepeat: "no-repeat", backgroundSize: "1.5em 1.5em" }}
                 >
                   <option value="">Select time slot</option>
@@ -252,6 +334,7 @@ const BookingForm = () => {
           {/* Submit Button */}
           <div className="flex justify-center pt-4">
             <button
+              type="submit"
               className="w-full md:w-auto px-12 py-4 bg-[#407BFF] text-white text-lg font-bold rounded-lg 
               hover:bg-[#3366DD] transition duration-300 shadow-lg hover:shadow-xl flex items-center justify-center gap-2 cursor-pointer"
             >
@@ -262,7 +345,7 @@ const BookingForm = () => {
             </button>
           </div>
 
-        </div>
+        </form>
 
         {/* Info Footer */}
         <div className="mt-8 p-4 bg-[#F5F8FF] rounded-lg">

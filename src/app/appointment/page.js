@@ -2,6 +2,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import DashboardLayout from '../Components/DashboardLayout';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const MyAppointments = () => {
   const [activeTab, setActiveTab] = useState('upcoming');
@@ -71,22 +73,33 @@ const MyAppointments = () => {
   };
 
   const handleCancel = (id) => {
-    if (confirm('Are you sure you want to cancel this appointment?')) {
-      alert(`Appointment ${id} cancelled successfully!`);
-    }
+    toast.warning('Are you sure you want to cancel !', {
+      position: "top-right",
+      autoClose: 3000,
+    });
+    // Add your cancel logic here
   };
 
   const handleReschedule = (id) => {
-    alert(`Rescheduling appointment ${id}...`);
+    toast.info(`Redirecting to reschedule appointment...`, {
+      position: "top-right",
+      autoClose: 3000,
+    });
+    // Add your reschedule logic here
   };
 
   const handleDownloadReport = (id) => {
-    alert(`Downloading report for appointment ${id}...`);
+    toast.success(`Report download started!`, {
+      position: "top-right",
+      autoClose: 3000,
+    });
+    // Add your download logic here
   };
 
   return (
     <DashboardLayout>
     <div className="w-full min-h-screen bg-gray-50 p-4 md:p-6">
+      <ToastContainer />
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -242,13 +255,14 @@ const MyAppointments = () => {
                             onClick={() => handleDownloadReport(appointment.id)}
                             className="flex-1 px-4 py-2.5 bg-[#407BFF] text-white text-sm font-medium rounded-lg hover:bg-[#3366DD] transition flex items-center justify-center gap-2"
                           >
-                            
                             Download Report
                           </button>
                         )}
-                        <button className="flex-1 px-4 py-2.5 border border-[#407BFF] text-[#407BFF] text-sm font-medium rounded-lg hover:bg-blue-50 transition">
-                          Book Again
-                        </button>
+                        <Link href="/bookings" className="flex-1">
+                          <button className="w-full px-4 py-2.5 border border-[#407BFF] text-[#407BFF] text-sm font-medium rounded-lg hover:bg-blue-50 transition">
+                            Book Again
+                          </button>
+                        </Link>
                       </>
                     )}
                   </div>

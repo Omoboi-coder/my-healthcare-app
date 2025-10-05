@@ -1,6 +1,8 @@
 'use client'
 import React, { useState } from 'react';
 import DashboardLayout from '../Components/DashboardLayout';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const TestResults = () => {
   const [selectedResult, setSelectedResult] = useState(null);
@@ -76,8 +78,12 @@ const TestResults = () => {
     return new Date(dateString).toLocaleDateString('en-US', options);
   };
 
-  const handleDownload = (id) => {
-    alert(`Downloading report for test ${id}...`);
+  const handleDownload = (id, testName) => {
+    toast.success(`Downloading ${testName} report...`, {
+      position: "top-right",
+      autoClose: 3000,
+    });
+    // Add your download logic here
   };
 
   const handleView = (result) => {
@@ -87,6 +93,7 @@ const TestResults = () => {
   return (
    <DashboardLayout>
     <div className="w-full min-h-screen bg-gray-50 p-4 md:p-6">
+      <ToastContainer />
       <div className="max-w-6xl mx-auto">
         
         {/* Header */}
@@ -197,7 +204,7 @@ const TestResults = () => {
                   </button>
                   
                   <button
-                    onClick={() => handleDownload(result.id)}
+                    onClick={() => handleDownload(result.id, result.testName)}
                     className="px-4 py-2 border border-gray-300 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-50 transition flex items-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
